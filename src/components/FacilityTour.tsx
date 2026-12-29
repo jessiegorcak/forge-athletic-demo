@@ -93,7 +93,7 @@ export function FacilityTour() {
                     style={{ left: `${hs.x}%`, top: `${hs.y}%` }}
                     aria-label={`Inspect ${hs.title}`}
                     className={
-                      "absolute -translate-x-1/2 -translate-y-1/2 z-20 flex items-center gap-2 rounded-full px-3 py-1.5 backdrop-blur-md border transition-all cursor-pointer " +
+                      "absolute -translate-x-1/2 -translate-y-1/2 z-20 flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-3.5 py-2 backdrop-blur-md border transition-all cursor-pointer " +
                       (active
                         ? "bg-[#D4AF6A] text-[#070709] border-[#F4F1EA] shadow-[0_0_28px_rgba(212,175,106,0.65)] scale-105"
                         : "bg-[#070709]/75 text-[#F4F1EA] border-[#D4AF6A]/60 hover:bg-[#D4AF6A]/25")
@@ -112,12 +112,12 @@ export function FacilityTour() {
             <div className="absolute top-4 left-4 right-4 z-30 flex items-center justify-between gap-3 pointer-events-none">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#070709]/75 backdrop-blur-md border hairline font-telemetry text-[10px] uppercase tracking-[0.2em] text-[#D4AF6A]">
                 <Compass className="w-3.5 h-3.5" />
-                <span>Interactive Pan · Move Cursor</span>
+                <span>Interactive Pan · Drag or Move</span>
               </div>
               <button
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
-                className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#070709]/75 backdrop-blur-md border hairline font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#F4F1EA] hover:border-[#D4AF6A] transition-colors cursor-pointer"
+                className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 bg-[#070709]/75 backdrop-blur-md border hairline font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#F4F1EA] hover:border-[#D4AF6A] transition-colors cursor-pointer"
               >
                 {zoomed ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
                 {zoomed ? "1.0× View" : "1.2× Inspect"}
