@@ -167,6 +167,7 @@ export function TrialFooter({ attachedProtocol }: TrialFooterProps) {
                       Primary Focus
                     </label>
                     <select
+                      aria-label="Primary Focus"
                       value={goal}
                       onChange={(e) => setGoal(e.target.value)}
                       className="w-full px-3.5 py-3 bg-[#070709] border hairline text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D4AF6A]"
@@ -182,6 +183,7 @@ export function TrialFooter({ attachedProtocol }: TrialFooterProps) {
                       Preferred Window
                     </label>
                     <select
+                      aria-label="Preferred Window"
                       value={preferredTime}
                       onChange={(e) => setPreferredTime(e.target.value)}
                       className="w-full px-3.5 py-3 bg-[#070709] border hairline text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D4AF6A]"
@@ -225,7 +227,7 @@ export function TrialFooter({ attachedProtocol }: TrialFooterProps) {
               href="https://clutchscale.com"
               target="_blank"
               rel="noreferrer"
-              className="text-[#D4AF6A] hover:underline"
+              className="text-[#D4AF6A] underline underline-offset-4 hover:text-[#F4F1EA]"
             >
               ClutchScale AI
             </a>{" "}

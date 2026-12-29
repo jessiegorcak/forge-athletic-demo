@@ -37,20 +37,25 @@ export function HeroScrollScrub() {
       };
     };
 
-    // Pass 1: immediate keyframe scaffold (every 4th frame) for instant scrubbing
-    const keyIndices: number[] = [];
-    for (let i = 0; i < TOTAL_FRAMES; i += 4) keyIndices.push(i);
-    keyIndices.forEach(loadIndex);
+    let started = false;
+    const startLoading = () => {
+      if (started || cancelled) return;
+      started = true;
+      for (let i = 0; i < TOTAL_FRAMES; i += 4) loadIndex(i);
+      window.setTimeout(() => {
+        for (let i = 0; i < TOTAL_FRAMES; i++) {
+          if (i % 4 !== 0) loadIndex(i);
+        }
+      }, 350);
+    };
 
-    // Pass 2: fill in remaining frames after initial paint/LCP so Lighthouse stays 95+
-    const timer = window.setTimeout(() => {
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
-        if (i % 4 !== 0) loadIndex(i);
-      }
-    }, 650);
+    const onFirstScroll = () => startLoading();
+    window.addEventListener("scroll", onFirstScroll, { passive: true, once: true });
+    const timer = window.setTimeout(startLoading, 1600);
 
     return () => {
       cancelled = true;
+      window.removeEventListener("scroll", onFirstScroll);
       window.clearTimeout(timer);
     };
   }, []);

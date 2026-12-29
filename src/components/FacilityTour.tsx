@@ -130,7 +130,7 @@ export function FacilityTour() {
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{activeHotspot.spec}</span>
               </div>
-              <h4 className="font-editorial text-2xl text-[#F4F1EA] mt-1">{activeHotspot.title}</h4>
+              <h3 className="font-editorial text-2xl text-[#F4F1EA] mt-1">{activeHotspot.title}</h3>
               <p className="mt-1.5 text-xs text-[#C4C0B8] leading-relaxed">{activeHotspot.detail}</p>
             </div>
           </div>
@@ -141,7 +141,7 @@ export function FacilityTour() {
               <span className="font-telemetry text-[10px] uppercase tracking-[0.2em] text-[#D4AF6A]">
                 {activeHotspot.spec}
               </span>
-              <h4 className="font-editorial text-2xl text-[#F4F1EA] mt-1">{activeHotspot.title}</h4>
+              <h3 className="font-editorial text-2xl text-[#F4F1EA] mt-1">{activeHotspot.title}</h3>
               <p className="mt-1 text-xs text-[#C4C0B8] leading-relaxed">{activeHotspot.detail}</p>
             </div>
 
