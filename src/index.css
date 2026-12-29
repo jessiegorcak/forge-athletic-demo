@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #070709;
+  --color-slate-deep: #0E0F13;
+  --color-slate-card: #14161C;
+  --color-brass: #D4AF6A;
+  --color-brass-muted: #9E7E43;
+  --color-ember: #E0633C;
+  --color-alabaster: #F4F1EA;
+  --color-stone-muted: #9A968E;
+}
+
+@layer base {
+  html {
+    background-color: #070709;
+    color: #F4F1EA;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #070709;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-telemetry {
+  font-family: var(--font-mono);
+}
+
+.hairline {
+  border-color: rgba(244, 241, 234, 0.09);
+}
+
+.hairline-brass {
+  border-color: rgba(212, 175, 106, 0.28);
+}
+
+input[type="range"].forge-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(244, 241, 234, 0.14);
+  outline: none;
+}
+
+input[type="range"].forge-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #D4AF6A;
+  border: 2px solid #070709;
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].forge-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

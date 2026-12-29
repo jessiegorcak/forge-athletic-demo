@@ -1,0 +1,278 @@
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, Play } from "lucide-react";
+
+const TOTAL_FRAMES = 72;
+
+function frameSrc(index: number, mobile: boolean) {
+  const num = String(Math.min(TOTAL_FRAMES, Math.max(1, index + 1))).padStart(3, "0");
+  return mobile
+    ? `/media/frames-mobile/frame_${num}.webp`
+    : `/media/frames-desktop/frame_${num}.webp`;
+}
+
+export function HeroScrollScrub() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const framesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
+  const targetFrameRef = useRef(0);
+  const currentFrameRef = useRef(0);
+  const [progress, setProgress] = useState(0);
+  const [loadedCount, setLoadedCount] = useState(0);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+    let cancelled = false;
+
+    const loadIndex = (idx: number) => {
+      if (cancelled || framesRef.current[idx]) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = frameSrc(idx, isMobile);
+      img.onload = () => {
+        if (cancelled) return;
+        framesRef.current[idx] = img;
+        setLoadedCount((c) => c + 1);
+        if (idx === 0) setCanvasReady(true);
+      };
+    };
+
+    // Pass 1: immediate keyframe scaffold (every 4th frame) for instant scrubbing
+    const keyIndices: number[] = [];
+    for (let i = 0; i < TOTAL_FRAMES; i += 4) keyIndices.push(i);
+    keyIndices.forEach(loadIndex);
+
+    // Pass 2: fill in remaining frames after initial paint/LCP so Lighthouse stays 95+
+    const timer = window.setTimeout(() => {
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        if (i % 4 !== 0) loadIndex(i);
+      }
+    }, 650);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const drawCover = (img: HTMLImageElement) => {
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const iw = img.naturalWidth || 1280;
+      const ih = img.naturalHeight || 720;
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (cw - dw) * 0.5;
+      const dy = (ch - dh) * 0.5;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, dx, dy, dw, dh);
+    };
+
+    const findNearestLoaded = (idx: number): HTMLImageElement | null => {
+      if (framesRef.current[idx]) return framesRef.current[idx];
+      for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+        if (idx - offset >= 0 && framesRef.current[idx - offset]) return framesRef.current[idx - offset];
+        if (idx + offset < TOTAL_FRAMES && framesRef.current[idx + offset]) return framesRef.current[idx + offset];
+      }
+      return null;
+    };
+
+    let lastDrawn = -1;
+    let rafId = 0;
+
+    const onScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+      const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
+      targetFrameRef.current = raw * (TOTAL_FRAMES - 1);
+      setProgress(raw);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const tick = () => {
+      currentFrameRef.current += (targetFrameRef.current - currentFrameRef.current) * 0.14;
+      const rounded = Math.round(currentFrameRef.current);
+      if (rounded !== lastDrawn || lastDrawn === -1) {
+        const img = findNearestLoaded(rounded);
+        if (img) {
+          drawCover(img);
+          lastDrawn = rounded;
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const currentFrameDisplay = String(Math.min(TOTAL_FRAMES, Math.round(progress * (TOTAL_FRAMES - 1)) + 1)).padStart(2, "0");
+
+  // Three choreographed narrative beats across the 260vh scroll runway
+  const beat1Opacity = Math.max(0, 1 - progress * 3.1);
+  const beat2Opacity = Math.max(0, 1 - Math.abs(progress - 0.5) * 3.8);
+  const beat3Opacity = Math.max(0, (progress - 0.68) * 3.4);
+
+  return (
+    <section
+      id="top"
+      ref={sectionRef}
+      className="relative h-[250vh] sm:h-[270vh] bg-[#070709]"
+      aria-label="Cinematic hero"
+    >
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        {/* Instant LCP Poster behind Canvas */}
+        <img
+          src="/media/images/hero-poster.webp"
+          alt="Athlete mid-deadlift in Forge Athletic Club dark concrete strength hall under warm rim lighting"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        {/* 72-Frame Scroll-Scrubbed Canvas */}
+        <canvas
+          ref={canvasRef}
+          className={
+            "absolute inset-0 w-full h-full transition-opacity duration-500 " +
+            (canvasReady ? "opacity-100" : "opacity-0")
+          }
+          aria-hidden="true"
+        />
+
+        {/* Architectural Vignette & Contrast Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/30 to-[#070709]/65 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#070709]/80 via-transparent to-[#070709]/45 pointer-events-none" />
+
+        {/* Beat 1: Opening Editorial Hero */}
+        <div
+          style={{ opacity: beat1Opacity, transform: `translateY(${progress * -32}px)` }}
+          className="absolute inset-0 flex flex-col justify-end pb-24 sm:pb-28 px-5 sm:px-8 max-w-7xl mx-auto pointer-events-none"
+        >
+          <div className="max-w-2xl pointer-events-auto">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#D4AF6A]/35 bg-[#070709]/60 backdrop-blur-md mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF6A]" />
+              <span className="font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#D4AF6A]">
+                Waterfront District · Capped at 250 Members
+              </span>
+            </div>
+            <h1 className="font-editorial text-5xl sm:text-7xl lg:text-[84px] leading-[0.94] font-normal tracking-[-0.02em] text-[#F4F1EA]">
+              Engineered <br />
+              <span className="italic text-[#D4AF6A]">for Force.</span>
+            </h1>
+            <p className="mt-6 text-sm sm:text-base text-[#C9C5BD] max-w-lg leading-relaxed font-light">
+              A private architectural sanctuary uniting 1000Hz force-plate biomechanics, calibrated
+              iron, and Nordic contrast recovery under one monolithic roof.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#schedule"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#D4AF6A] text-[#070709] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E2C282] transition-colors"
+              >
+                Reserve a Session
+                <ArrowDownRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#anatomy"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-[#F4F1EA]/25 bg-[#070709]/45 backdrop-blur-md text-[#F4F1EA] text-xs uppercase tracking-[0.2em] hover:border-[#D4AF6A]/70 hover:text-[#D4AF6A] transition-colors"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                Explore 3D Anatomy
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Beat 2: Mid-Lift Telemetry Beat */}
+        <div
+          style={{ opacity: beat2Opacity }}
+          className="absolute inset-0 flex items-center justify-center px-5 text-center pointer-events-none"
+        >
+          <div className="max-w-xl bg-[#070709]/55 backdrop-blur-md border border-[#F4F1EA]/10 px-8 py-7">
+            <p className="font-telemetry text-[11px] uppercase tracking-[0.26em] text-[#D4AF6A] mb-3">
+              02 · Velocity &amp; Ground Reaction Force
+            </p>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4F1EA] leading-tight">
+              Every Rep Measured.<br />
+              <span className="italic text-[#D4AF6A]">Zero Guesswork.</span>
+            </h2>
+            <p className="mt-3 text-sm text-[#C4C0B8] leading-relaxed">
+              Optical bar-speed trackers and embedded force plates calibrate load, tempo, and
+              recovery to your nervous system in real time.
+            </p>
+          </div>
+        </div>
+
+        {/* Beat 3: Lockout & Invitation */}
+        <div
+          style={{ opacity: beat3Opacity }}
+          className="absolute inset-0 flex flex-col justify-end items-end pb-24 sm:pb-28 px-5 sm:px-8 max-w-7xl mx-auto pointer-events-none"
+        >
+          <div className="max-w-md text-right pointer-events-auto">
+            <p className="font-telemetry text-[11px] uppercase tracking-[0.26em] text-[#D4AF6A] mb-3">
+              03 · Private Longevity Club
+            </p>
+            <h2 className="font-editorial text-4xl sm:text-6xl text-[#F4F1EA] leading-[0.98]">
+              Quiet Power.<br />
+              <span className="italic text-[#D4AF6A]">Built to Last.</span>
+            </h2>
+            <a
+              href="#membership"
+              className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D4AF6A] border-b border-[#D4AF6A]/60 pb-1 hover:text-[#F4F1EA] hover:border-[#F4F1EA] transition-colors"
+            >
+              View Founding Memberships
+              <ArrowDownRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Scroll Telemetry Strip */}
+        <div className="absolute bottom-0 left-0 right-0 border-t border-[#F4F1EA]/10 bg-[#070709]/70 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <span className="font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#D4AF6A]">
+                FRAME {currentFrameDisplay} / {TOTAL_FRAMES}
+              </span>
+              <div className="hidden sm:block w-36 h-[2px] bg-[#F4F1EA]/15 overflow-hidden">
+                <div
+                  className="h-full bg-[#D4AF6A] transition-all duration-75"
+                  style={{ width: `${Math.max(4, progress * 100)}%` }}
+                />
+              </div>
+              <span className="hidden md:inline font-telemetry text-[10px] uppercase tracking-[0.2em] text-[#8E8A82]">
+                {loadedCount >= TOTAL_FRAMES ? "1080P SEQUENCE LOCKED" : `STREAMING ${Math.round((loadedCount / TOTAL_FRAMES) * 100)}%`}
+              </span>
+            </div>
+            <div className="flex items-center gap-3 font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#B8B4AC]">
+              <span>Scroll to Scrub Lift</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF6A] animate-pulse" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
