@@ -11,6 +11,7 @@ import { CoachesSection } from "./components/CoachesSection";
 import { MacroCalculator } from "./components/MacroCalculator";
 import { MembershipCheckout } from "./components/MembershipCheckout";
 import { TrialFooter } from "./components/TrialFooter";
+import { HubReturnPill } from "./components/HubReturnPill";
 
 export function App() {
   const [disciplineFilter, setDisciplineFilter] = useState<string>("All");
@@ -30,6 +31,7 @@ export function App() {
     <div className="min-h-screen bg-[#F7F4EE] text-[#1C1B19]">
       <CinematicPolishLayer />
       <Navbar />
+        <HubReturnPill />
       <main>
         <HeroScrollScrub />
         <ProgramsSection onBookDiscipline={handleBookDiscipline} />
