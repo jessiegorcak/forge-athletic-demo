@@ -94,7 +94,7 @@ export function FacilityTour() {
                     type="button"
                     onClick={() => setActiveHotspotId(hs.id)}
                     style={{ left: `${hs.x}%`, top: `${hs.y}%` }}
-                    aria-label={`Inspect ${hs.title}`}
+                    aria-label={`0${idx + 1} ${hs.title}`}
                     className={
                       "absolute -translate-x-1/2 -translate-y-1/2 z-20 flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full px-3.5 py-2 backdrop-blur-md border transition-all cursor-pointer " +
                       (active

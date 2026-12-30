@@ -94,3 +94,39 @@ input[type="range"].forge-slider::-webkit-slider-thumb:hover {
   border: 1px solid currentColor;
   animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
+
+/* === Platform-wide Polish Pass: optical typography, tactile micro-interactions & reduced-motion === */
+:root {
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.font-telemetry, .font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+button, a {
+  transition-timing-function: var(--ease-cinematic);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
