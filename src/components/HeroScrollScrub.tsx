@@ -135,7 +135,6 @@ export function HeroScrollScrub() {
     };
   }, []);
 
-  const currentFrameDisplay = String(Math.min(TOTAL_FRAMES, Math.round(progress * (TOTAL_FRAMES - 1)) + 1)).padStart(2, "0");
 
   // Three choreographed narrative beats across the 260vh scroll runway
   const beat1Opacity = Math.max(0, 1 - progress * 3.1);
@@ -275,7 +274,7 @@ export function HeroScrollScrub() {
           <div className="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <span className="font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#8F2C12]">
-                FRAME {currentFrameDisplay} / {TOTAL_FRAMES}
+                Forge Athletic Club
               </span>
               <div className="hidden sm:block w-36 h-[2px] bg-[#1C1B19]/15 overflow-hidden">
                 <div
@@ -284,11 +283,11 @@ export function HeroScrollScrub() {
                 />
               </div>
               <span className="hidden md:inline font-telemetry text-[10px] uppercase tracking-[0.2em] text-[#6E6961]">
-                {loadedCount >= TOTAL_FRAMES ? "1080P SEQUENCE LOCKED" : `STREAMING ${Math.round((loadedCount / TOTAL_FRAMES) * 100)}%`}
+                Strength · Conditioning · Recovery
               </span>
             </div>
             <div className="flex items-center gap-3 font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#55514B]">
-              <span>Scroll to Scrub Lift</span>
+              <span>Scroll to explore</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#E4572E] animate-pulse" />
             </div>
           </div>
