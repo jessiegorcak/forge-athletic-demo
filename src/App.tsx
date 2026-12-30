@@ -1,3 +1,4 @@
+import { CinematicPolishLayer } from './components/CinematicPolishLayer';
 import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { HeroScrollScrub } from "./components/HeroScrollScrub";
@@ -27,6 +28,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#F7F4EE] text-[#1C1B19]">
+      <CinematicPolishLayer />
       <Navbar />
       <main>
         <HeroScrollScrub />
