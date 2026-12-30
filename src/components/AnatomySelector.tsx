@@ -30,19 +30,19 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
   const resetTilt = () => setTilt({ rx: 0, ry: 0 });
 
   return (
-    <section id="anatomy" className="relative py-24 sm:py-32 border-t hairline bg-[#070709]">
+    <section id="anatomy" className="relative py-24 sm:py-32 border-t hairline bg-[#F7F4EE]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
-            <p className="font-telemetry text-xs uppercase tracking-[0.26em] text-[#D4AF6A] mb-3">
+            <p className="font-telemetry text-xs uppercase tracking-[0.26em] text-[#8F2C12] mb-3">
               01 · Interactive 3D Biomechanical Atlas
             </p>
-            <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-[#F4F1EA] leading-[1.02]">
-              Target Every <span className="italic text-[#D4AF6A]">Fiber.</span>
+            <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-[#1C1B19] leading-[1.02]">
+              Target Every <span className="italic text-[#8F2C12]">Fiber.</span>
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#A39F96] max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-[#5F5B54] max-w-md leading-relaxed">
             Select any muscle group on the anterior or posterior sculptural model to inspect
             biomechanical protocols, tempo prescriptions, and live club sessions.
           </p>
@@ -51,18 +51,18 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left: 3D Sculptural Anatomy Stage */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-sm border hairline bg-[#050507] p-4 sm:p-6 overflow-hidden">
+            <div className="relative rounded-sm border hairline bg-[#E9E3D8] p-4 sm:p-6 overflow-hidden">
               {/* Top Controls */}
               <div className="flex items-center justify-between gap-3 mb-4 relative z-20">
-                <div className="inline-flex border hairline bg-[#0D0E12] p-1">
+                <div className="inline-flex border hairline bg-[#F3EFE8] p-1">
                   <button
                     type="button"
                     onClick={() => handleViewSwitch("front")}
                     className={
                       "px-4 py-1.5 font-telemetry text-[11px] uppercase tracking-[0.18em] transition-colors " +
                       (view === "front"
-                        ? "bg-[#D4AF6A] text-[#070709] font-semibold"
-                        : "text-[#9A968E] hover:text-[#F4F1EA]")
+                        ? "bg-[#E4572E] text-[#070709] font-semibold"
+                        : "text-[#66615A] hover:text-[#1C1B19]")
                     }
                   >
                     Anterior
@@ -73,8 +73,8 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                     className={
                       "px-4 py-1.5 font-telemetry text-[11px] uppercase tracking-[0.18em] transition-colors " +
                       (view === "back"
-                        ? "bg-[#D4AF6A] text-[#070709] font-semibold"
-                        : "text-[#9A968E] hover:text-[#F4F1EA]")
+                        ? "bg-[#E4572E] text-[#070709] font-semibold"
+                        : "text-[#66615A] hover:text-[#1C1B19]")
                     }
                   >
                     Posterior
@@ -84,7 +84,7 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                 <button
                   type="button"
                   onClick={() => handleViewSwitch(view === "front" ? "back" : "front")}
-                  className="inline-flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#D4AF6A] hover:text-[#F4F1EA] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#8F2C12] hover:text-[#1C1B19] transition-colors"
                 >
                   <RotateCw className="w-3.5 h-3.5" />
                   Rotate 180°
@@ -109,12 +109,19 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                   <div
                     className="absolute inset-8 rounded-full opacity-35 blur-3xl pointer-events-none"
                     style={{
-                      background: "radial-gradient(circle, rgba(212,175,106,0.38) 0%, rgba(224,99,60,0.12) 45%, transparent 72%)",
+                      background: "radial-gradient(circle, rgba(228,87,46,0.30) 0%, rgba(224,99,60,0.12) 45%, transparent 72%)",
                     }}
                   />
 
                   <img
                     src={view === "front" ? "/media/images/anatomy-front.webp" : "/media/images/anatomy-back.webp"}
+                    srcSet={
+                      view === "front"
+                        ? "/media/images/anatomy-front-600.webp 600w, /media/images/anatomy-front.webp 960w"
+                        : "/media/images/anatomy-back-600.webp 600w, /media/images/anatomy-back.webp 960w"
+                    }
+                    sizes="(min-width: 640px) 420px, 90vw"
+                    decoding="async"
                     alt={view === "front" ? "Sculptural bronze anatomical front muscle map" : "Sculptural bronze anatomical posterior muscle map"}
                     width={960}
                     height={1280}
@@ -135,14 +142,14 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                         className={
                           "absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 cursor-pointer flex items-center justify-center " +
                           (isActive
-                            ? "w-7 h-7 bg-[#E0633C]/90 text-[#E0633C] ring-2 ring-[#F4F1EA] shadow-[0_0_24px_rgba(224,99,60,0.85)] hotspot-pulse"
-                            : "w-5 h-5 bg-[#070709]/80 text-[#D4AF6A] border border-[#D4AF6A]/80 hover:scale-125 hover:bg-[#D4AF6A] hover:text-[#070709]")
+                            ? "w-7 h-7 bg-[#E0633C]/90 text-[#E0633C] ring-2 ring-[#1C1B19] shadow-[0_0_24px_rgba(224,99,60,0.85)] hotspot-pulse"
+                            : "w-5 h-5 bg-[#F7F4EE]/80 text-[#8F2C12] border border-[#E4572E]/80 hover:scale-125 hover:bg-[#E4572E] hover:text-[#070709]")
                         }
                       >
                         <span
                           className={
                             "rounded-full " +
-                            (isActive ? "w-2 h-2 bg-[#F4F1EA]" : "w-1.5 h-1.5 bg-[#D4AF6A]")
+                            (isActive ? "w-2 h-2 bg-[#FFFFFF]" : "w-1.5 h-1.5 bg-[#E4572E]")
                           }
                         />
                       </button>
@@ -163,8 +170,8 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                       className={
                         "px-3 py-1.5 font-telemetry text-[11px] uppercase tracking-[0.14em] border transition-colors " +
                         (active
-                          ? "border-[#D4AF6A] bg-[#D4AF6A]/15 text-[#D4AF6A]"
-                          : "border-[#F4F1EA]/12 text-[#A39F96] hover:border-[#F4F1EA]/30 hover:text-[#F4F1EA]")
+                          ? "border-[#E4572E] bg-[#E4572E]/15 text-[#8F2C12]"
+                          : "border-[#1C1B19]/12 text-[#5F5B54] hover:border-[#1C1B19]/30 hover:text-[#1C1B19]")
                       }
                     >
                       {g.name}
@@ -177,16 +184,16 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
 
           {/* Right: Selected Muscle Biomechanics & Protocol Panel */}
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="border hairline bg-[#0E0F13] p-6 sm:p-8">
+            <div className="border hairline bg-[#FFFFFF] p-6 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b hairline">
                 <div>
-                  <span className="font-telemetry text-[11px] uppercase tracking-[0.22em] text-[#E0633C]">
+                  <span className="font-telemetry text-[11px] uppercase tracking-[0.22em] text-[#8F2C12]">
                     ACTIVE REGION · {selected.view.toUpperCase()} CHAIN
                   </span>
-                  <h3 className="font-editorial text-4xl sm:text-5xl text-[#F4F1EA] mt-1">
+                  <h3 className="font-editorial text-4xl sm:text-5xl text-[#1C1B19] mt-1">
                     {selected.name}
                   </h3>
-                  <p className="font-telemetry text-xs text-[#9A968E] mt-1">
+                  <p className="font-telemetry text-xs text-[#66615A] mt-1">
                     {selected.anatomicalName}
                   </p>
                 </div>
@@ -194,76 +201,76 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                 <button
                   type="button"
                   onClick={() => onBookDiscipline(selected.discipline)}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#D4AF6A] text-[#070709] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#E2C282] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#E4572E] text-[#070709] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#F26B3A] transition-colors cursor-pointer"
                 >
                   Book {selected.discipline} Session
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
 
-              <p className="mt-6 text-sm sm:text-base text-[#C8C4BC] leading-relaxed">
+              <p className="mt-6 text-sm sm:text-base text-[#45413B] leading-relaxed">
                 {selected.biomechanics}
               </p>
 
               {/* Telemetry Metadata Grid */}
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="border hairline bg-[#070709]/60 p-4">
-                  <div className="flex items-center gap-2 text-[#D4AF6A] mb-1.5">
+                <div className="border hairline bg-[#F7F4EE]/60 p-4">
+                  <div className="flex items-center gap-2 text-[#8F2C12] mb-1.5">
                     <Activity className="w-3.5 h-3.5" />
                     <span className="font-telemetry text-[10px] uppercase tracking-[0.18em]">Force Focus</span>
                   </div>
-                  <p className="text-sm text-[#F4F1EA] font-medium">{selected.forceFocus}</p>
+                  <p className="text-sm text-[#1C1B19] font-medium">{selected.forceFocus}</p>
                 </div>
-                <div className="border hairline bg-[#070709]/60 p-4">
-                  <div className="flex items-center gap-2 text-[#D4AF6A] mb-1.5">
+                <div className="border hairline bg-[#F7F4EE]/60 p-4">
+                  <div className="flex items-center gap-2 text-[#8F2C12] mb-1.5">
                     <Clock className="w-3.5 h-3.5" />
                     <span className="font-telemetry text-[10px] uppercase tracking-[0.18em]">CNS Recovery</span>
                   </div>
-                  <p className="text-sm text-[#F4F1EA] font-medium">{selected.recoveryHours}</p>
+                  <p className="text-sm text-[#1C1B19] font-medium">{selected.recoveryHours}</p>
                 </div>
-                <div className="border hairline bg-[#070709]/60 p-4">
-                  <div className="flex items-center gap-2 text-[#D4AF6A] mb-1.5">
+                <div className="border hairline bg-[#F7F4EE]/60 p-4">
+                  <div className="flex items-center gap-2 text-[#8F2C12] mb-1.5">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span className="font-telemetry text-[10px] uppercase tracking-[0.18em]">Lead Director</span>
                   </div>
-                  <p className="text-sm text-[#F4F1EA] font-medium">{selected.coach}</p>
+                  <p className="text-sm text-[#1C1B19] font-medium">{selected.coach}</p>
                 </div>
               </div>
             </div>
 
             {/* Prescribed Exercises */}
-            <div className="border hairline bg-[#0E0F13] p-6 sm:p-8">
+            <div className="border hairline bg-[#FFFFFF] p-6 sm:p-8">
               <div className="flex items-center justify-between gap-4 mb-5">
                 <div>
-                  <span className="font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#D4AF6A]">
+                  <span className="font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#8F2C12]">
                     Signature Program · {selected.programName}
                   </span>
-                  <h4 className="font-editorial text-2xl sm:text-3xl text-[#F4F1EA] mt-0.5">
+                  <h4 className="font-editorial text-2xl sm:text-3xl text-[#1C1B19] mt-0.5">
                     Prescribed Lab Movements
                   </h4>
                 </div>
-                <span className="font-telemetry text-[10px] uppercase tracking-[0.2em] text-[#9A968E] hidden sm:inline">
+                <span className="font-telemetry text-[10px] uppercase tracking-[0.2em] text-[#66615A] hidden sm:inline">
                   TEMPO: ECC-PAUSE-CON-TOP
                 </span>
               </div>
 
-              <div className="divide-y divide-[#F4F1EA]/10">
+              <div className="divide-y divide-[#1C1B19]/10">
                 {selected.exercises.map((ex, i) => (
                   <div key={ex.name} className="py-4 first:pt-1 last:pb-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div className="flex items-baseline gap-3">
-                        <span className="font-telemetry text-xs text-[#D4AF6A]">0{i + 1}</span>
-                        <h5 className="text-base font-medium text-[#F4F1EA]">{ex.name}</h5>
+                        <span className="font-telemetry text-xs text-[#8F2C12]">0{i + 1}</span>
+                        <h5 className="text-base font-medium text-[#1C1B19]">{ex.name}</h5>
                       </div>
                       <div className="flex items-center gap-3 font-telemetry text-xs">
-                        <span className="px-2.5 py-0.5 bg-[#D4AF6A]/12 text-[#D4AF6A] border border-[#D4AF6A]/30">
+                        <span className="px-2.5 py-0.5 bg-[#E4572E]/12 text-[#8F2C12] border border-[#E4572E]/30">
                           {ex.setsReps}
                         </span>
-                        <span className="text-[#9A968E]">{ex.tempo}</span>
+                        <span className="text-[#66615A]">{ex.tempo}</span>
                       </div>
                     </div>
-                    <p className="mt-2 text-xs sm:text-sm text-[#A39F96] pl-7 leading-relaxed">
-                      <span className="text-[#D8D4CC]">{ex.equipment}:</span> {ex.cue}
+                    <p className="mt-2 text-xs sm:text-sm text-[#5F5B54] pl-7 leading-relaxed">
+                      <span className="text-[#3B3833]">{ex.equipment}:</span> {ex.cue}
                     </p>
                   </div>
                 ))}

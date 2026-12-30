@@ -116,15 +116,15 @@ export function ClassScheduleBooking({
   };
 
   return (
-    <section id="schedule" className="relative py-24 sm:py-32 border-t hairline bg-[#070709]">
+    <section id="schedule" className="relative py-24 sm:py-32 border-t hairline bg-[#F7F4EE]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="font-telemetry text-xs uppercase tracking-[0.26em] text-[#D4AF6A] mb-3">
+            <p className="font-telemetry text-xs uppercase tracking-[0.26em] text-[#8F2C12] mb-3">
               03 · Live Small-Group Schedule
             </p>
-            <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-[#F4F1EA] leading-[1.02]">
-              Capped at 12. <span className="italic text-[#D4AF6A]">Booked Live.</span>
+            <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-[#1C1B19] leading-[1.02]">
+              Capped at 12. <span className="italic text-[#8F2C12]">Booked Live.</span>
             </h2>
           </div>
 
@@ -140,8 +140,8 @@ export function ClassScheduleBooking({
                 className={
                   "px-4 py-2 font-telemetry text-[11px] uppercase tracking-[0.16em] border transition-colors cursor-pointer " +
                   (discipline === d
-                    ? "border-[#D4AF6A] bg-[#D4AF6A] text-[#070709] font-semibold"
-                    : "border-[#F4F1EA]/12 bg-[#0E0F13] text-[#B8B4AC] hover:border-[#D4AF6A]/40 hover:text-[#F4F1EA]")
+                    ? "border-[#E4572E] bg-[#E4572E] text-[#070709] font-semibold"
+                    : "border-[#1C1B19]/12 bg-[#FFFFFF] text-[#55514B] hover:border-[#E4572E]/40 hover:text-[#1C1B19]")
                 }
               >
                 {d}
@@ -151,8 +151,8 @@ export function ClassScheduleBooking({
         </div>
 
         {loading ? (
-          <div className="py-16 flex items-center justify-center gap-3 text-[#9A968E] font-telemetry text-xs uppercase tracking-[0.2em]">
-            <Loader2 className="w-4 h-4 animate-spin text-[#D4AF6A]" />
+          <div className="py-16 flex items-center justify-center gap-3 text-[#66615A] font-telemetry text-xs uppercase tracking-[0.2em]">
+            <Loader2 className="w-4 h-4 animate-spin text-[#8F2C12]" />
             Loading live club capacity…
           </div>
         ) : (
@@ -162,15 +162,15 @@ export function ClassScheduleBooking({
               return (
                 <article
                   key={cls.id}
-                  className="group border hairline bg-[#0E0F13] hover:border-[#D4AF6A]/45 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between"
+                  className="group border hairline bg-[#FFFFFF] hover:border-[#E4572E]/45 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-4">
                       <div className="flex items-center gap-2.5">
-                        <span className="px-2.5 py-1 bg-[#D4AF6A]/12 border border-[#D4AF6A]/30 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#D4AF6A]">
+                        <span className="px-2.5 py-1 bg-[#E4572E]/12 border border-[#E4572E]/30 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#8F2C12]">
                           {cls.discipline}
                         </span>
-                        <span className="font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#9A968E]">
+                        <span className="font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#66615A]">
                           {cls.intensity}
                         </span>
                       </div>
@@ -178,36 +178,36 @@ export function ClassScheduleBooking({
                         className={
                           "font-telemetry text-[11px] uppercase tracking-[0.16em] " +
                           (full
-                            ? "text-[#E0633C]"
+                            ? "text-[#8F2C12]"
                             : cls.spotsLeft <= 2
-                              ? "text-[#E0633C]"
-                              : "text-[#D4AF6A]")
+                              ? "text-[#8F2C12]"
+                              : "text-[#8F2C12]")
                         }
                       >
                         {full ? "Waitlist Only" : `${cls.spotsLeft} of ${cls.capacity} spots left`}
                       </span>
                     </div>
 
-                    <h3 className="font-editorial text-3xl text-[#F4F1EA] group-hover:text-[#D4AF6A] transition-colors">
+                    <h3 className="font-editorial text-3xl text-[#1C1B19] group-hover:text-[#8F2C12] transition-colors">
                       {cls.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#A39F96] leading-relaxed">{cls.description}</p>
+                    <p className="mt-2 text-sm text-[#5F5B54] leading-relaxed">{cls.description}</p>
 
-                    <div className="mt-5 pt-4 border-t hairline grid grid-cols-2 gap-3 font-telemetry text-[11px] text-[#C8C4BC]">
+                    <div className="mt-5 pt-4 border-t hairline grid grid-cols-2 gap-3 font-telemetry text-[11px] text-[#45413B]">
                       <div className="flex items-center gap-2">
-                        <Calendar className="w-3.5 h-3.5 text-[#D4AF6A]" />
+                        <Calendar className="w-3.5 h-3.5 text-[#8F2C12]" />
                         <span>
                           {cls.day} · {cls.time}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-[#D4AF6A]" />
+                        <Clock className="w-3.5 h-3.5 text-[#8F2C12]" />
                         <span>
                           {cls.durationMin} min · {cls.coach}
                         </span>
                       </div>
-                      <div className="col-span-2 flex items-center gap-2 text-[#9A968E]">
-                        <MapPin className="w-3.5 h-3.5 text-[#D4AF6A]" />
+                      <div className="col-span-2 flex items-center gap-2 text-[#66615A]">
+                        <MapPin className="w-3.5 h-3.5 text-[#8F2C12]" />
                         <span>{cls.zone}</span>
                       </div>
                     </div>
@@ -225,8 +225,8 @@ export function ClassScheduleBooking({
                       className={
                         "w-full py-3 text-xs uppercase tracking-[0.2em] font-semibold transition-colors " +
                         (full
-                          ? "bg-[#191B22] text-[#6E6B65] cursor-not-allowed"
-                          : "bg-[#16181F] border border-[#D4AF6A]/45 text-[#F4F1EA] hover:bg-[#D4AF6A] hover:text-[#070709] cursor-pointer")
+                          ? "bg-[#EAE4DA] text-[#6E6961] cursor-not-allowed"
+                          : "bg-[#F1ECE4] border border-[#E4572E]/45 text-[#1C1B19] hover:bg-[#E4572E] hover:text-[#070709] cursor-pointer")
                       }
                     >
                       {full ? "Session Full" : "Reserve Spot"}
@@ -242,39 +242,39 @@ export function ClassScheduleBooking({
       {/* Live Booking Modal */}
       {selectedClass && (
         <div
-          className="fixed inset-0 z-50 bg-[#070709]/85 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#F7F4EE]/85 backdrop-blur-md flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Reserve class spot"
         >
-          <div className="relative w-full max-w-md border border-[#D4AF6A]/40 bg-[#0E0F13] p-7 sm:p-8 shadow-2xl">
+          <div className="relative w-full max-w-md border border-[#E4572E]/40 bg-[#FFFFFF] p-7 sm:p-8 shadow-2xl">
             <button
               type="button"
               onClick={() => setSelectedClass(null)}
               aria-label="Close booking dialog"
-              className="absolute top-5 right-5 text-[#9A968E] hover:text-[#F4F1EA] cursor-pointer"
+              className="absolute top-5 right-5 text-[#66615A] hover:text-[#1C1B19] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             {receipt ? (
               <div className="py-3">
-                <div className="w-11 h-11 rounded-full bg-[#D4AF6A]/15 border border-[#D4AF6A]/50 flex items-center justify-center text-[#D4AF6A] mb-5">
+                <div className="w-11 h-11 rounded-full bg-[#E4572E]/15 border border-[#E4572E]/50 flex items-center justify-center text-[#8F2C12] mb-5">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <p className="font-telemetry text-[11px] uppercase tracking-[0.22em] text-[#D4AF6A]">
+                <p className="font-telemetry text-[11px] uppercase tracking-[0.22em] text-[#8F2C12]">
                   Booking Confirmed
                 </p>
-                <h3 className="font-editorial text-3xl text-[#F4F1EA] mt-1">{receipt.classTitle}</h3>
-                <p className="text-sm text-[#B8B4AC] mt-2">{receipt.classTime}</p>
-                <div className="mt-5 p-4 border hairline bg-[#070709] font-telemetry text-xs space-y-1.5">
+                <h3 className="font-editorial text-3xl text-[#1C1B19] mt-1">{receipt.classTitle}</h3>
+                <p className="text-sm text-[#55514B] mt-2">{receipt.classTime}</p>
+                <div className="mt-5 p-4 border hairline bg-[#F7F4EE] font-telemetry text-xs space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-[#8E8A82]">CODE</span>
-                    <span className="text-[#D4AF6A] font-semibold">{receipt.confirmationCode}</span>
+                    <span className="text-[#6E6961]">CODE</span>
+                    <span className="text-[#8F2C12] font-semibold">{receipt.confirmationCode}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#8E8A82]">EMAIL DISPATCH</span>
-                    <span className="text-[#F4F1EA]">
+                    <span className="text-[#6E6961]">EMAIL DISPATCH</span>
+                    <span className="text-[#1C1B19]">
                       {receipt.emailSent ? "Sent via Resend" : "Stored in Club Ledger"}
                     </span>
                   </div>
@@ -282,26 +282,26 @@ export function ClassScheduleBooking({
                 <button
                   type="button"
                   onClick={() => setSelectedClass(null)}
-                  className="mt-6 w-full py-3 bg-[#D4AF6A] text-[#070709] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E2C282] cursor-pointer"
+                  className="mt-6 w-full py-3 bg-[#E4572E] text-[#070709] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#F26B3A] cursor-pointer"
                 >
                   Done
                 </button>
               </div>
             ) : (
               <div>
-                <p className="font-telemetry text-[10px] uppercase tracking-[0.24em] text-[#D4AF6A]">
+                <p className="font-telemetry text-[10px] uppercase tracking-[0.24em] text-[#8F2C12]">
                   Live Seat Reservation
                 </p>
-                <h3 className="font-editorial text-3xl text-[#F4F1EA] mt-1">
+                <h3 className="font-editorial text-3xl text-[#1C1B19] mt-1">
                   {selectedClass.title}
                 </h3>
-                <p className="font-telemetry text-xs text-[#9A968E] mt-1">
+                <p className="font-telemetry text-xs text-[#66615A] mt-1">
                   {selectedClass.day} · {selectedClass.time} · {selectedClass.coach}
                 </p>
 
                 <form onSubmit={handleBook} className="mt-6 space-y-4">
                   <div>
-                    <label className="block font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#B8B4AC] mb-1.5">
+                    <label className="block font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#55514B] mb-1.5">
                       Full Name
                     </label>
                     <input
@@ -310,11 +310,11 @@ export function ClassScheduleBooking({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Mercer"
-                      className="w-full px-3.5 py-2.5 bg-[#070709] border hairline text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D4AF6A]"
+                      className="w-full px-3.5 py-2.5 bg-[#F7F4EE] border hairline text-sm text-[#1C1B19] focus:outline-none focus:border-[#E4572E]"
                     />
                   </div>
                   <div>
-                    <label className="block font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#B8B4AC] mb-1.5">
+                    <label className="block font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#55514B] mb-1.5">
                       Email Address
                     </label>
                     <input
@@ -323,11 +323,11 @@ export function ClassScheduleBooking({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@domain.com"
-                      className="w-full px-3.5 py-2.5 bg-[#070709] border hairline text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D4AF6A]"
+                      className="w-full px-3.5 py-2.5 bg-[#F7F4EE] border hairline text-sm text-[#1C1B19] focus:outline-none focus:border-[#E4572E]"
                     />
                   </div>
                   <div>
-                    <label className="block font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#B8B4AC] mb-1.5">
+                    <label className="block font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#55514B] mb-1.5">
                       Mobile (Optional)
                     </label>
                     <input
@@ -335,7 +335,7 @@ export function ClassScheduleBooking({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+1 (604) 555-0192"
-                      className="w-full px-3.5 py-2.5 bg-[#070709] border hairline text-sm text-[#F4F1EA] focus:outline-none focus:border-[#D4AF6A]"
+                      className="w-full px-3.5 py-2.5 bg-[#F7F4EE] border hairline text-sm text-[#1C1B19] focus:outline-none focus:border-[#E4572E]"
                     />
                   </div>
 
@@ -344,7 +344,7 @@ export function ClassScheduleBooking({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3.5 bg-[#D4AF6A] text-[#070709] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E2C282] transition-colors disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-3.5 bg-[#E4572E] text-[#070709] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#F26B3A] transition-colors disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
                   >
                     {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     Confirm Reservation

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { HeroScrollScrub } from "./components/HeroScrollScrub";
+import { ProgramsSection } from "./components/ProgramsSection";
 import { AnatomySelector } from "./components/AnatomySelector";
 import { FacilityTour } from "./components/FacilityTour";
 import { ClassScheduleBooking } from "./components/ClassScheduleBooking";
@@ -25,10 +26,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070709] text-[#F4F1EA]">
+    <div className="min-h-screen bg-[#F7F4EE] text-[#1C1B19]">
       <Navbar />
       <main>
         <HeroScrollScrub />
+        <ProgramsSection onBookDiscipline={handleBookDiscipline} />
         <AnatomySelector onBookDiscipline={handleBookDiscipline} />
         <FacilityTour />
         <ClassScheduleBooking

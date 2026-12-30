@@ -86,25 +86,25 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
   const summaryString = `${stats.targetCalories} kcal (${stats.proteinG}g P / ${stats.carbsG}g C / ${stats.fatG}g F) — ${stats.goalMeta.label}`;
 
   return (
-    <section id="macros" className="relative py-24 sm:py-32 border-t hairline bg-[#0A0B0F]">
+    <section id="macros" className="relative py-24 sm:py-32 border-t hairline bg-[#EFEAE1]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="font-telemetry text-xs uppercase tracking-[0.26em] text-[#D4AF6A] mb-3">
+            <p className="font-telemetry text-xs uppercase tracking-[0.26em] text-[#8F2C12] mb-3">
               06 · Metabolic Fueling Lab
             </p>
-            <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-[#F4F1EA] leading-[1.02]">
-              Precision <span className="italic text-[#D4AF6A]">TDEE &amp; Macros.</span>
+            <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-[#1C1B19] leading-[1.02]">
+              Precision <span className="italic text-[#8F2C12]">TDEE &amp; Macros.</span>
             </h2>
           </div>
 
-          <div className="inline-flex border hairline bg-[#0E0F13] p-1 self-start">
+          <div className="inline-flex border hairline bg-[#FFFFFF] p-1 self-start">
             <button
               type="button"
               onClick={() => setUnit("imperial")}
               className={
                 "px-4 py-1.5 font-telemetry text-[11px] uppercase tracking-[0.16em] cursor-pointer " +
-                (unit === "imperial" ? "bg-[#D4AF6A] text-[#070709] font-semibold" : "text-[#9A968E]")
+                (unit === "imperial" ? "bg-[#E4572E] text-[#070709] font-semibold" : "text-[#66615A]")
               }
             >
               Imperial (lb / ft)
@@ -114,7 +114,7 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
               onClick={() => setUnit("metric")}
               className={
                 "px-4 py-1.5 font-telemetry text-[11px] uppercase tracking-[0.16em] cursor-pointer " +
-                (unit === "metric" ? "bg-[#D4AF6A] text-[#070709] font-semibold" : "text-[#9A968E]")
+                (unit === "metric" ? "bg-[#E4572E] text-[#070709] font-semibold" : "text-[#66615A]")
               }
             >
               Metric (kg / cm)
@@ -124,7 +124,7 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Inputs */}
-          <div className="lg:col-span-7 border hairline bg-[#0E0F13] p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-7 border hairline bg-[#FFFFFF] p-6 sm:p-8 space-y-6">
             <div className="grid grid-cols-2 gap-3">
               {(["male", "female"] as const).map((s) => (
                 <button
@@ -134,8 +134,8 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
                   className={
                     "py-2.5 font-telemetry text-xs uppercase tracking-[0.18em] border transition-colors cursor-pointer " +
                     (sex === s
-                      ? "border-[#D4AF6A] bg-[#D4AF6A]/15 text-[#D4AF6A]"
-                      : "border-[#F4F1EA]/12 text-[#9A968E] hover:text-[#F4F1EA]")
+                      ? "border-[#E4572E] bg-[#E4572E]/15 text-[#8F2C12]"
+                      : "border-[#1C1B19]/12 text-[#66615A] hover:text-[#1C1B19]")
                   }
                 >
                   {s === "male" ? "Male Physiology" : "Female Physiology"}
@@ -146,8 +146,8 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
             <div className="space-y-5">
               <div>
                 <div className="flex justify-between font-telemetry text-xs mb-2">
-                  <span className="text-[#9A968E] uppercase tracking-[0.16em]">Body Weight</span>
-                  <span className="text-[#F4F1EA]">{weightDisplay}</span>
+                  <span className="text-[#66615A] uppercase tracking-[0.16em]">Body Weight</span>
+                  <span className="text-[#1C1B19]">{weightDisplay}</span>
                 </div>
                 <input
                   type="range"
@@ -162,8 +162,8 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
 
               <div>
                 <div className="flex justify-between font-telemetry text-xs mb-2">
-                  <span className="text-[#9A968E] uppercase tracking-[0.16em]">Height</span>
-                  <span className="text-[#F4F1EA]">{heightDisplay}</span>
+                  <span className="text-[#66615A] uppercase tracking-[0.16em]">Height</span>
+                  <span className="text-[#1C1B19]">{heightDisplay}</span>
                 </div>
                 <input
                   type="range"
@@ -178,8 +178,8 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
 
               <div>
                 <div className="flex justify-between font-telemetry text-xs mb-2">
-                  <span className="text-[#9A968E] uppercase tracking-[0.16em]">Age</span>
-                  <span className="text-[#F4F1EA]">{age} yrs</span>
+                  <span className="text-[#66615A] uppercase tracking-[0.16em]">Age</span>
+                  <span className="text-[#1C1B19]">{age} yrs</span>
                 </div>
                 <input
                   type="range"
@@ -194,7 +194,7 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
             </div>
 
             <div>
-              <span className="block font-telemetry text-[11px] uppercase tracking-[0.18em] text-[#9A968E] mb-2.5">
+              <span className="block font-telemetry text-[11px] uppercase tracking-[0.18em] text-[#66615A] mb-2.5">
                 Weekly Training Cadence
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -206,8 +206,8 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
                     className={
                       "px-3 py-2.5 text-xs border transition-colors cursor-pointer " +
                       (activityIdx === idx
-                        ? "border-[#D4AF6A] bg-[#D4AF6A]/15 text-[#D4AF6A]"
-                        : "border-[#F4F1EA]/12 text-[#B8B4AC] hover:border-[#F4F1EA]/30")
+                        ? "border-[#E4572E] bg-[#E4572E]/15 text-[#8F2C12]"
+                        : "border-[#1C1B19]/12 text-[#55514B] hover:border-[#1C1B19]/30")
                     }
                   >
                     {act.label}
@@ -217,7 +217,7 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
             </div>
 
             <div>
-              <span className="block font-telemetry text-[11px] uppercase tracking-[0.18em] text-[#9A968E] mb-2.5">
+              <span className="block font-telemetry text-[11px] uppercase tracking-[0.18em] text-[#66615A] mb-2.5">
                 Performance Objective
               </span>
               <div className="grid grid-cols-2 gap-2.5">
@@ -229,8 +229,8 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
                     className={
                       "px-3.5 py-2.5 text-left text-xs border transition-colors cursor-pointer " +
                       (goal === g.id
-                        ? "border-[#D4AF6A] bg-[#D4AF6A] text-[#070709] font-semibold"
-                        : "border-[#F4F1EA]/12 text-[#D8D4CC] hover:border-[#D4AF6A]/40")
+                        ? "border-[#E4572E] bg-[#E4572E] text-[#070709] font-semibold"
+                        : "border-[#1C1B19]/12 text-[#3B3833] hover:border-[#E4572E]/40")
                     }
                   >
                     {g.label}
@@ -241,19 +241,19 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
           </div>
 
           {/* Live Output Telemetry */}
-          <div className="lg:col-span-5 border border-[#D4AF6A]/35 bg-[#0E0F13] p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-5 border border-[#E4572E]/35 bg-[#FFFFFF] p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-5 border-b hairline">
                 <div>
-                  <span className="font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#D4AF6A]">
+                  <span className="font-telemetry text-[10px] uppercase tracking-[0.22em] text-[#8F2C12]">
                     Daily Target Intake
                   </span>
-                  <p className="font-editorial text-5xl text-[#F4F1EA] mt-1">
+                  <p className="font-editorial text-5xl text-[#1C1B19] mt-1">
                     {stats.targetCalories.toLocaleString()}{" "}
-                    <span className="text-xl text-[#9A968E]">kcal</span>
+                    <span className="text-xl text-[#66615A]">kcal</span>
                   </p>
                 </div>
-                <div className="text-right font-telemetry text-xs text-[#9A968E]">
+                <div className="text-right font-telemetry text-xs text-[#66615A]">
                   <div>BMR: {stats.bmr}</div>
                   <div>TDEE: {stats.tdee}</div>
                 </div>
@@ -263,13 +263,13 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
               <div className="mt-6 flex items-center gap-6">
                 <div className="relative w-36 h-36 shrink-0">
                   <svg viewBox="0 0 140 140" className="w-full h-full -rotate-90">
-                    <circle cx="70" cy="70" r={radius} fill="none" stroke="rgba(244,241,234,0.08)" strokeWidth="10" />
+                    <circle cx="70" cy="70" r={radius} fill="none" stroke="rgba(28,27,25,0.10)" strokeWidth="10" />
                     <circle
                       cx="70"
                       cy="70"
                       r={radius}
                       fill="none"
-                      stroke="#D4AF6A"
+                      stroke="#E4572E"
                       strokeWidth="10"
                       strokeDasharray={`${pLen} ${circumference}`}
                       strokeDashoffset={0}
@@ -296,10 +296,10 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#9A968E]">
+                    <span className="font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#66615A]">
                       Split
                     </span>
-                    <span className="font-telemetry text-xs text-[#F4F1EA]">
+                    <span className="font-telemetry text-xs text-[#1C1B19]">
                       {stats.proteinPct}/{stats.carbsPct}/{stats.fatPct}
                     </span>
                   </div>
@@ -307,51 +307,51 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
 
                 <div className="flex-1 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-xs text-[#D8D4CC]">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF6A]" />
+                    <span className="flex items-center gap-2 text-xs text-[#3B3833]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E4572E]" />
                       Protein
                     </span>
-                    <span className="font-telemetry text-sm text-[#F4F1EA] font-medium">
+                    <span className="font-telemetry text-sm text-[#1C1B19] font-medium">
                       {stats.proteinG}g
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-xs text-[#D8D4CC]">
+                    <span className="flex items-center gap-2 text-xs text-[#3B3833]">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#E0633C]" />
                       Carbohydrates
                     </span>
-                    <span className="font-telemetry text-sm text-[#F4F1EA] font-medium">
+                    <span className="font-telemetry text-sm text-[#1C1B19] font-medium">
                       {stats.carbsG}g
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-xs text-[#D8D4CC]">
+                    <span className="flex items-center gap-2 text-xs text-[#3B3833]">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#7D879C]" />
                       Dietary Fats
                     </span>
-                    <span className="font-telemetry text-sm text-[#F4F1EA] font-medium">
+                    <span className="font-telemetry text-sm text-[#1C1B19] font-medium">
                       {stats.fatG}g
                     </span>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-5 text-xs text-[#A39F96] leading-relaxed">{stats.goalMeta.note}</p>
+              <p className="mt-5 text-xs text-[#5F5B54] leading-relaxed">{stats.goalMeta.note}</p>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="border hairline bg-[#070709]/70 p-3.5">
-                  <div className="flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#D4AF6A]">
+                <div className="border hairline bg-[#F7F4EE]/70 p-3.5">
+                  <div className="flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#8F2C12]">
                     <Flame className="w-3.5 h-3.5" />
                     Peri-Workout
                   </div>
-                  <p className="text-sm text-[#F4F1EA] mt-1">{stats.periCarbsG}g Fast Carbs</p>
+                  <p className="text-sm text-[#1C1B19] mt-1">{stats.periCarbsG}g Fast Carbs</p>
                 </div>
-                <div className="border hairline bg-[#070709]/70 p-3.5">
-                  <div className="flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#D4AF6A]">
+                <div className="border hairline bg-[#F7F4EE]/70 p-3.5">
+                  <div className="flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#8F2C12]">
                     <Droplets className="w-3.5 h-3.5" />
                     Hydration
                   </div>
-                  <p className="text-sm text-[#F4F1EA] mt-1">{stats.waterLiters} L + Electrolytes</p>
+                  <p className="text-sm text-[#1C1B19] mt-1">{stats.waterLiters} L + Electrolytes</p>
                 </div>
               </div>
             </div>
@@ -359,7 +359,7 @@ export function MacroCalculator({ onSendProtocol }: MacroCalculatorProps) {
             <button
               type="button"
               onClick={() => onSendProtocol(summaryString)}
-              className="mt-6 w-full py-3.5 bg-[#D4AF6A] text-[#070709] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E2C282] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-6 w-full py-3.5 bg-[#E4572E] text-[#070709] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#F26B3A] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               Attach Protocol to Private Tour
               <ArrowRight className="w-4 h-4" />
