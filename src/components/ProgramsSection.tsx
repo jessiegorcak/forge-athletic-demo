@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { DeferredPicture } from "./DeferredPicture";
 
 interface ProgramsSectionProps {
   onBookDiscipline: (discipline: string) => void;
@@ -69,27 +70,18 @@ export function ProgramsSection({ onBookDiscipline }: ProgramsSectionProps) {
               className="group bg-white border hairline overflow-hidden flex flex-col shadow-[0_18px_40px_-28px_rgba(28,27,25,0.35)]"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-[#EFEAE1]">
-                <picture>
-                  <source
-                    type="image/avif"
-                    srcSet={p.image + "-" + p.small + ".avif  " + p.small + "w, " + p.image + ".avif " + p.width + "w"}
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
-                  <source
-                    type="image/webp"
-                    srcSet={p.image + "-" + p.small + ".webp " + p.small + "w, " + p.image + ".webp " + p.width + "w"}
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
-                  <img
-                    src={p.image + ".webp"}
-                    alt={p.alt}
-                    width={p.width}
-                    height={p.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-700"
-                  />
-                </picture>
+                <DeferredPicture
+                  avifSrcSet={p.image + "-" + p.small + ".avif  " + p.small + "w, " + p.image + ".avif " + p.width + "w"}
+                  webpSrcSet={p.image + "-" + p.small + ".webp " + p.small + "w, " + p.image + ".webp " + p.width + "w"}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  img={{
+                    src: p.image + ".webp",
+                    alt: p.alt,
+                    width: p.width,
+                    height: p.height,
+                    className: "w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-700",
+                  }}
+                />
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
