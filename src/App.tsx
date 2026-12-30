@@ -12,6 +12,7 @@ import { MacroCalculator } from "./components/MacroCalculator";
 import { MembershipCheckout } from "./components/MembershipCheckout";
 import { TrialFooter } from "./components/TrialFooter";
 import { HubReturnPill } from "./components/HubReturnPill";
+import { ClutchConciergeDock } from "./components/ClutchConciergeDock";
 
 export function App() {
   const [disciplineFilter, setDisciplineFilter] = useState<string>("All");
@@ -31,7 +32,7 @@ export function App() {
     <div className="min-h-screen bg-[#F7F4EE] text-[#1C1B19]">
       <CinematicPolishLayer />
       <Navbar />
-        <HubReturnPill />
+      <HubReturnPill />
       <main>
         <HeroScrollScrub />
         <ProgramsSection onBookDiscipline={handleBookDiscipline} />
@@ -47,6 +48,26 @@ export function App() {
         <MembershipCheckout />
         <TrialFooter attachedProtocol={attachedProtocol} />
       </main>
+      <ClutchConciergeDock
+        brandSlug="forge"
+        brandName="Forge Athletic Club"
+        tagline="Performance & Trial Concierge"
+        accent="#E4572E"
+        theme="light"
+        apiUrl="https://signature-3d-web-production.up.railway.app/api/concierge"
+        services={[
+          { name: "Founding All-Access Membership", price: "$285/mo" },
+          { name: "1-on-1 Biomechanics Assessment", price: "$165" },
+          { name: "Private Strength Coaching Session", price: "$140" },
+          { name: "Contrast Recovery & Biolab Pass", price: "$75" },
+        ]}
+        quickPrompts={[
+          "What memberships and trial sessions do you offer?",
+          "How does your biomechanics assessment work?",
+          "Help me book a trial session",
+        ]}
+        ctaLabel="Book Trial Session"
+      />
     </div>
   );
 }

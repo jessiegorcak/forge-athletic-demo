@@ -8,6 +8,7 @@ interface AnatomySelectorProps {
 
 export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
   const [view, setView] = useState<"front" | "back">("front");
+  const [athlete, setAthlete] = useState<"male" | "female">("male");
   const [selectedId, setSelectedId] = useState<string>("chest");
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
@@ -43,7 +44,7 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#5F5B54] max-w-md leading-relaxed">
-            Select any muscle group on the anterior or posterior sculptural model to inspect
+            Hover or tap any muscle group on the anterior or posterior athletic model to inspect
             biomechanical protocols, tempo prescriptions, and live club sessions.
           </p>
         </div>
@@ -81,14 +82,43 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleViewSwitch(view === "front" ? "back" : "front")}
-                  className="inline-flex items-center gap-1.5 font-telemetry text-[10px] uppercase tracking-[0.18em] text-[#8F2C12] hover:text-[#1C1B19] transition-colors"
-                >
-                  <RotateCw className="w-3.5 h-3.5" />
-                  Rotate 180°
-                </button>
+                <div className="inline-flex items-center gap-2">
+                  <div className="inline-flex border hairline bg-[#F3EFE8] p-1">
+                    <button
+                      type="button"
+                      onClick={() => setAthlete("male")}
+                      className={
+                        "px-2.5 py-1 font-telemetry text-[10px] uppercase tracking-[0.16em] transition-colors " +
+                        (athlete === "male"
+                          ? "bg-[#1C1B19] text-[#FAF8F4] font-semibold"
+                          : "text-[#66615A] hover:text-[#1C1B19]")
+                      }
+                    >
+                      Male
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAthlete("female")}
+                      className={
+                        "px-2.5 py-1 font-telemetry text-[10px] uppercase tracking-[0.16em] transition-colors " +
+                        (athlete === "female"
+                          ? "bg-[#1C1B19] text-[#FAF8F4] font-semibold"
+                          : "text-[#66615A] hover:text-[#1C1B19]")
+                      }
+                    >
+                      Female
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleViewSwitch(view === "front" ? "back" : "front")}
+                    className="inline-flex items-center gap-1 font-telemetry text-[10px] uppercase tracking-[0.16em] text-[#8F2C12] hover:text-[#1C1B19] transition-colors"
+                    aria-label="Rotate 180 degrees"
+                  >
+                    <RotateCw className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">180°</span>
+                  </button>
+                </div>
               </div>
 
               {/* 3D Perspective Stage */}
@@ -114,28 +144,56 @@ export function AnatomySelector({ onBookDiscipline }: AnatomySelectorProps) {
                   />
 
                   <img
-                    src={view === "front" ? "/media/images/anatomy-front.webp" : "/media/images/anatomy-back.webp"}
+                    src={
+                      athlete === "male"
+                        ? view === "front"
+                          ? "/media/images/anatomy-front.webp"
+                          : "/media/images/anatomy-back.webp"
+                        : view === "front"
+                          ? "/media/images/anatomy-female-front.webp"
+                          : "/media/images/anatomy-female-back.webp"
+                    }
                     srcSet={
-                      view === "front"
-                        ? "/media/images/anatomy-front-600.webp 600w, /media/images/anatomy-front.webp 960w"
-                        : "/media/images/anatomy-back-600.webp 600w, /media/images/anatomy-back.webp 960w"
+                      athlete === "male"
+                        ? view === "front"
+                          ? "/media/images/anatomy-front-600.webp 600w, /media/images/anatomy-front.webp 864w"
+                          : "/media/images/anatomy-back-600.webp 600w, /media/images/anatomy-back.webp 864w"
+                        : view === "front"
+                          ? "/media/images/anatomy-female-front-600.webp 600w, /media/images/anatomy-female-front.webp 864w"
+                          : "/media/images/anatomy-female-back-600.webp 600w, /media/images/anatomy-female-back.webp 864w"
                     }
                     sizes="(min-width: 640px) 420px, 90vw"
                     decoding="async"
-                    alt={view === "front" ? "Sculptural bronze anatomical front muscle map" : "Sculptural bronze anatomical posterior muscle map"}
-                    width={960}
-                    height={1280}
+                    alt={
+                      (athlete === "male" ? "Athletic male" : "Athletic female") +
+                      (view === "front" ? " anterior muscle selection figure" : " posterior muscle selection figure")
+                    }
+                    width={864}
+                    height={1152}
                     loading="lazy"
-                    className="relative z-10 w-full h-full object-contain pointer-events-none"
+                    className="relative z-10 w-full h-full object-contain rounded-xl pointer-events-none"
                   />
 
-                  {/* Interactive Anatomical Hotspots */}
+                  {/* Interactive Anatomical Hotspots (calibrated for photoreal male & female figures) */}
                   {viewGroups.map((group) => {
                     const isActive = group.id === selected.id;
-                    return group.hotspots.map((pt, idx) => (
+                    const femaleMap: Record<string, { x: number; y: number }[]> = {
+                      chest: [{ x: 45, y: 25.5 }, { x: 55, y: 25.5 }],
+                      shoulders: [{ x: 37.5, y: 22.5 }, { x: 62.5, y: 22.5 }],
+                      core: [{ x: 50, y: 35 }],
+                      arms: [{ x: 36, y: 32 }, { x: 64, y: 32 }],
+                      quads: [{ x: 42, y: 60 }, { x: 58, y: 60 }],
+                      "upper-back": [{ x: 50, y: 22 }, { x: 43, y: 29 }, { x: 57, y: 29 }],
+                      glutes: [{ x: 44, y: 48 }, { x: 56, y: 48 }],
+                      hamstrings: [{ x: 42.5, y: 61 }, { x: 57.5, y: 61 }],
+                      calves: [{ x: 42, y: 74 }, { x: 58, y: 74 }],
+                    };
+                    const points = athlete === "female" && femaleMap[group.id] ? femaleMap[group.id] : group.hotspots;
+                    return points.map((pt, idx) => (
                       <button
-                        key={`${group.id}-${idx}`}
+                        key={`${athlete}-${group.id}-${idx}`}
                         type="button"
+                        onMouseEnter={() => setSelectedId(group.id)}
                         onClick={() => setSelectedId(group.id)}
                         style={{ left: `${pt.x}%`, top: `${pt.y}%` }}
                         aria-label={`Select ${group.name}`}
